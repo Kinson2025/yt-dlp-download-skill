@@ -26,6 +26,8 @@
 
 - Windows PowerShell 5+
 - [`yt-dlp`](https://github.com/yt-dlp/yt-dlp)(`pip install -U yt-dlp`)
+- **deno(JS 运行时)**——新版 yt-dlp 解析 YouTube 必需,否则报 "Sign in to confirm
+  you're not a bot":`winget install DenoLand.Deno`
 - `curl_cffi`(`pip install -U curl_cffi`,用于 `--impersonate`)
 - 可选:[`aria2c`](https://github.com/aria2/aria2) 在 PATH 中(多线程加速)
 - 可选:Clash Verge / mihomo(网络需要代理时)

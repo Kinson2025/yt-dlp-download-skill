@@ -75,6 +75,7 @@ if ($Cookies) { $ytdlpArgs += @("--cookies-from-browser", $Cookies) }
 if ($Proxy) { $ytdlpArgs += @("--proxy", $Proxy) }
 $ytdlpArgs += @("-S", "proto")
 $ytdlpArgs += @("--concurrent-fragments", "8")
+$ytdlpArgs += @("--remote-components", "ejs:github")
 $aria2 = Get-Command aria2c -ErrorAction SilentlyContinue
 if ($aria2) {
     $ytdlpArgs += @("--downloader", "aria2c")

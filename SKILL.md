@@ -41,6 +41,8 @@ Also matters: proxy node selection. A faster node in Clash scales everything abo
 - `curl_cffi` installed → `--impersonate chrome` works. REQUIRED for sites that enforce browser TLS-fingerprint checks, otherwise HTTP 410
 - Clash Verge mixed port is NOT guaranteed to be 7890; it is user-configurable. Always detect, never assume
 - Foreign sites may be blocked without proxy: SSL_ERROR_SYSCALL / abrupt connection close = route through Clash
+- Newer yt-dlp needs a JS runtime for YouTube: install deno (`winget install DenoLand.Deno`). Without it, expect "Sign in to confirm you're not a bot" or missing formats (n challenge). download.ps1 also passes `--remote-components ejs:github` for the EJS solver
+- Chrome cookie extraction often fails on Windows (Chrome 127 app-bound encryption, yt-dlp#7271): "Could not copy Chrome cookie database" → prefer the deno route; `-Cookies edge`/`-Cookies firefox` as fallback
 
 ## Manual Command
 
@@ -66,5 +68,6 @@ Then test candidates with `curl.exe -x http://127.0.0.1:<port> -s -o NUL --max-t
 | SSL_ERROR_SYSCALL / connection closed | use Clash proxy |
 | Failed to connect over proxy | wrong port or Clash not running; re-detect port |
 | Slow / timeout mid-download | rerun same command; `-c` resumes partial files |
-| "Sign in to confirm you're not a bot" | rerun with `-Cookies chrome` (browser must be signed in to the site); close the browser first if its lock file blocks `--cookies-from-browser` |
+| "Sign in to confirm you're not a bot" (YouTube) | install a JS runtime: `winget install DenoLand.Deno`, then rerun; `-Cookies chrome`/`edge` as fallback |
+| "Could not copy Chrome cookie database" | Chrome 127+ app-bound encryption (yt-dlp#7271); use `-Cookies edge`/`firefox`, or rely on deno instead |
 | Long HLS download | use `--newline` to get per-fragment progress; raise shell timeout |

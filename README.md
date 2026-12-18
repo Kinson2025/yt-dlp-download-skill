@@ -31,6 +31,8 @@ Copy this folder into your OpenCode skills directory:
 
 - Windows PowerShell 5+
 - [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) (`pip install -U yt-dlp`)
+- **deno (JS runtime)** — newer yt-dlp requires it for YouTube; without it you get
+  "Sign in to confirm you're not a bot": `winget install DenoLand.Deno`
 - `curl_cffi` for `--impersonate` (`pip install -U curl_cffi`)
 - Optional: [`aria2c`](https://github.com/aria2/aria2) on PATH for multi-connection speedups
 - Optional: Clash Verge / mihomo running, for networks that need a proxy
