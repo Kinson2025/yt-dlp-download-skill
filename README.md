@@ -56,6 +56,26 @@ powershell -File download.ps1 "<URL>" -Cookies chrome
 Parameters: `-Url` (required), `-Out`, `-Proxy`, `-YtDlp`, `-Connections`, `-Cookies`,
 `-Simulate`, `-NoImpersonate`.
 
+## Supported sites
+
+Anything yt-dlp supports (~1,750 extractor entries on 2026.12.12; full list:
+`yt-dlp --list-extractors`), plus direct `.mp4` / `.m3u8` media links.
+
+| URL type | Behavior |
+|---|---|
+| YouTube (`watch?v=`, `youtu.be`, Shorts) | Needs the deno JS runtime; `&list=…` params in the URL are ignored (`--no-playlist`) |
+| Bilibili (BV/av links) | Direct, no proxy; >480p / VIP quality needs `-Cookies edge` or `-Cookies firefox` with a logged-in profile |
+| Twitter/X, TikTok, Instagram | Work through the proxy, default impersonation covers most |
+| TLS-fingerprint-blocked sites (HTTP 410) | Handled by default `--impersonate chrome` |
+| Netflix, Disney+, other DRM streams | **Not supported** — yt-dlp does not bypass DRM |
+
+## Tips from the field
+
+- Test a new/failing site with `-Simulate` first — errors show up in seconds
+- YouTube "Sign in to confirm you're not a bot" → install deno, rerun (cookies usually not needed)
+- Interrupted download? Rerun the same command; it resumes from the partial file
+- Garbled CJK titles in the PowerShell console are a code-page display issue only — files on disk are named correctly
+
 ## Files
 
 | File | Purpose |

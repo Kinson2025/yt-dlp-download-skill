@@ -50,6 +50,26 @@ powershell -File download.ps1 "<URL>" -Cookies chrome
 
 参数:`-Url`(必填)、`-Out`、`-Proxy`、`-YtDlp`、`-Connections`、`-Cookies`、`-Simulate`、`-NoImpersonate`。
 
+## 支持的站点
+
+yt-dlp 支持的都行(2026.12.12 约 1750 个提取器条目,完整列表:
+`yt-dlp --list-extractors`),也支持直接丢 `.mp4` / `.m3u8` 媒体链接。
+
+| URL 类型 | 表现 |
+|---|---|
+| YouTube(`watch?v=`、`youtu.be`、Shorts) | 需要 deno JS 运行时;URL 里的 `&list=…` 列表参数被忽略(`--no-playlist`) |
+| B站(BV/av 链接) | 直连免代理;>480p / 大会员画质需 `-Cookies edge` 或 `-Cookies firefox`(浏览器需已登录) |
+| Twitter/X、TikTok、Instagram | 走代理可用,默认伪装已覆盖大部分 |
+| TLS 指纹封锁站点(HTTP 410) | 默认 `--impersonate chrome` 解决 |
+| Netflix、Disney+ 等 DRM 流媒体 | **不支持**——yt-dlp 不绕过 DRM |
+
+## 实战经验
+
+- 新站点/报错先 `-Simulate`,几秒暴露问题,别等下到一半才失败
+- YouTube 报 "Sign in to confirm you're not a bot" → 装 deno 重跑即可,一般不需要 Cookie
+- 下载中断?原命令重跑,自动从断点续传
+- 控制台中文标题乱码只是 PowerShell GBK 代码页的显示问题,落盘文件名是正确的
+
 ## 许可
 
 MIT

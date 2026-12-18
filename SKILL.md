@@ -18,6 +18,35 @@ Add `-Cookies chrome` (or `edge`/`firefox`) if the site demands login to confirm
 you're not a bot (e.g. newer YouTube downloads may fail with
 "Sign in to confirm you're not a bot").
 
+## Supported URLs
+
+Any URL yt-dlp handles (~1,750 extractor entries on 2026.12.12 — run
+`yt-dlp --list-extractors` for the full list), plus direct media links
+(`.mp4` / `.m3u8` URLs via the generic downloader). Practical cheat sheet:
+
+| URL type | Behavior |
+|---|---|
+| YouTube `watch?v=` / `youtu.be` / Shorts | Needs a JS runtime (see Troubleshooting). Playlist params like `&list=WL` in the URL are ignored by `--no-playlist` — only the linked video downloads |
+| Bilibili `bilibili.com/video/BV…` / `av…` | Direct access, no proxy needed; >480p / VIP quality requires logged-in cookies: `-Cookies edge` or `-Cookies firefox` |
+| Twitter/X, TikTok, Instagram | Work through the proxy; default `--impersonate chrome` covers most |
+| Sites enforcing browser TLS-fingerprint checks (HTTP 410) | Covered by default `--impersonate chrome` |
+| Vimeo, Twitch VODs, Dailymotion, podcast video | Supported upstream |
+| DRM-protected streams (Netflix, Disney+, streaming music) | **Not supported** — yt-dlp cannot and will not bypass DRM |
+
+## Recommended Workflow
+
+1. **New or failing site?** Run `-Simulate` first — it surfaces extraction/bot errors
+   in seconds instead of mid-download
+2. **YouTube "not a bot" error:** install deno (`winget install DenoLand.Deno`) —
+   this alone usually fixes it, no cookies needed. If you must use cookies and get
+   "Could not copy Chrome cookie database" (yt-dlp#7271, Chrome 127+ app-bound
+   encryption), switch to `-Cookies edge` / `-Cookies firefox`
+3. **Stalled or timed-out download:** rerun the exact same command — `-c` resumes
+   from the partial file
+4. **CJK titles look garbled in the console:** that is PowerShell's GBK code page
+   display only; the saved file name is correct. Verify with
+   `[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-ChildItem`
+
 ## Speed Optimization
 
 Typical measured speedup tiers (will vary by network):
